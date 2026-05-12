@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CASES - CaMau Seafood Processing and Service Joint-Stock Corporation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0056b3",
+                        "primary-dark": "#003d82",
+                        secondary: "#f0f8ff",
+                        "background-light": "#ffffff",
+                        "background-dark": "#111827",
+                        "surface-light": "#f9fafb",
+                        "surface-dark": "#1f2937",
+                        "text-light": "#374151",
+                        "text-dark": "#d1d5db",
+                        "heading-light": "#111827",
+                        "heading-dark": "#f3f4f6",
+                        emerald: {
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                        'plus-jakarta-sans': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/></head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans antialiased transition-colors duration-300">
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="site-header" style="background:rgba(7,21,37,0.97);backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(0,0,0,0.3);">
+<div class="header-inner flex flex-col items-center w-full py-2 px-3 sm:py-4 sm:px-8 max-w-[1920px] mx-auto transition-all duration-500">
+<div class="w-full flex items-center justify-between mb-2 sm:mb-4">
+<!-- Logo trái -->
+<div class="flex-1">
+<img alt="CASES Logo" class="h-9 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105" src="{{ url_for('static', filename='images/logo.svg') }}"/>
+</div>
+<!-- Tên công ty giữa -->
+<div class="flex-shrink-0 text-center">
+<h1 class="text-[1.4rem] sm:text-[2rem] md:text-[2.6rem] font-plus-jakarta-sans font-black tracking-tighter text-sky-300 uppercase leading-none">CASES</h1>
+<p class="hidden sm:block text-[0.72rem] font-plus-jakarta-sans font-semibold tracking-[0.22em] text-sky-400 uppercase mt-1">CA MAU SEAFOOD</p>
+</div>
+<!-- EN/VI + Contact phải -->
+<div class="flex-1 flex items-center justify-end space-x-6">
+<div class="flex items-center space-x-2 text-sm font-medium text-white/80">
+<button class="text-sky-400 font-bold hover:opacity-80 transition-all" data-lang-en="" onclick="setLang('en')">EN</button>
+<span class="text-slate-300">|</span>
+<button class="text-white/60 hover:text-sky-400 transition-colors" data-lang-vi="" onclick="setLang('vi')">VI</button>
+</div>
+<a class="px-3 py-1.5 sm:px-6 sm:py-2.5 bg-sky-700 hover:bg-sky-800 text-white rounded-full text-xs sm:text-sm font-bold shadow-md transition-all" data-en="Contact" data-vi="Liên Hệ" href="#contact">Contact</a>
+</div>
+</div>
+<button class="md:hidden text-white text-2xl font-bold px-2" id="hamburger-icon" onclick="toggleMobileMenu()">☰</button>
+<nav class="hidden md:flex items-center space-x-10">
+<a class="nav-active text-sky-400 border-b-2 border-sky-400 pb-1 font-bold transition-all duration-300" data-en="Home" data-vi="Trang Chủ" href="index.html">Home</a>
+<a class="nav-link text-white/80 font-medium hover:text-sky-400 transition-all duration-300" data-en="About Us" data-vi="Về Chúng Tôi" href="about.html">About Us</a>
+<a class="nav-link text-white/80 font-medium hover:text-sky-400 transition-all duration-300" data-en="Products" data-vi="Sản Phẩm" href="products.html">Products</a>
+<a class="nav-link text-white/80 font-medium hover:text-sky-400 transition-all duration-300" data-en="Infrastructure" data-vi="Cơ Sở Hạ Tầng" href="infrastructure.html">Infrastructure</a>
+<a class="nav-link text-white/80 font-medium hover:text-sky-400 transition-all duration-300" data-en="Certifications" data-vi="Chứng Nhận" href="certifications.html">Certifications</a>
+</nav>
+</div>
+<div class="hidden md:hidden bg-[#071525] border-t border-white/10 px-6 py-4 flex flex-col space-y-4" id="mobile-menu">
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Home" data-vi="Trang Chủ" href="index.html">Home</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="About Us" data-vi="Về Chúng Tôi" href="about.html">About Us</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Products" data-vi="Sản Phẩm" href="products.html">Products</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Infrastructure" data-vi="Cơ Sở Hạ Tầng" href="infrastructure.html">Infrastructure</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Certifications" data-vi="Chứng Nhận" href="certifications.html">Certifications</a>
+</div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="dark:bg-slate-900 bg-[#071525]" id="contact">
+<div class="max-w-7xl mx-auto px-12 pt-20 pb-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 lg:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<img alt="CASES Logo" class="h-12 w-auto object-contain" src="{{ url_for('static', filename='images/logo.svg') }}"/>
+<h3 class="text-2xl font-bold text-white tracking-wide">CASES</h3>
+</div>
+<p class="text-sky-100/80 mb-8 max-w-md leading-relaxed">
+<span data-en="CaMau Seafood Processing and Service Joint - Stock Corporation. Leading Vietnam's premium seafood export market since 1996." data-vi="Công ty CP Chế biến và Dịch vụ Thủy sản Cà Mau. Dẫn đầu thị trường xuất khẩu thủy sản cao cấp Việt Nam từ năm 1996.">CaMau Seafood Processing and Service Joint - Stock Corporation. Leading Vietnam's premium seafood export market since 1996.</span>
+</p>
+<div class="flex items-start space-x-3 dark:text-slate-400 group">
+<span class="material-symbols-outlined mt-0.5 text-sky-300">location_on</span>
+<span class="text-sm text-sky-100/90">04 Nguyen Cong Tru, Ly Van Lam Ward, Camau Province, Viet Nam.</span>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold dark:text-sky-300 uppercase tracking-widest mb-8 text-white">Contact Info</h4>
+<ul class="space-y-4 text-sm font-medium text-sky-100/90">
+<li class="flex items-center space-x-3 text-sky-100/90">
+<span class="material-symbols-outlined text-lg text-sky-400">call</span>
+<span>+84 290 3669 777</span>
+</li>
+<li class="flex items-center space-x-3 text-sky-100/90">
+<span class="material-symbols-outlined text-lg text-sky-400">mail</span>
+<a class="hover:text-sky-600 transition-colors" href="mailto:Salesmanager@cases.com">Salesmanager@cases.com</a>
+</li>
+<li class="flex items-center space-x-3 text-sky-100/90">
+<span class="material-symbols-outlined text-lg text-sky-400">language</span>
+<a class="hover:text-sky-600 transition-colors" href="https://www.cases.com.vn" target="_blank">www.cases.com.vn</a>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-bold dark:text-sky-300 uppercase tracking-widest mb-8 text-white">Main Plants</h4>
+<ul class="space-y-3 text-sm text-sky-100/90">
+<li class="hover:text-sky-400 cursor-default text-sky-100/90">DL 113 - Camau</li>
+<li class="hover:text-sky-400 cursor-default text-sky-100/90">DL 809 - Camau</li>
+<li class="hover:text-sky-400 cursor-default text-sky-100/90">DL 295 - Song Doc</li>
+<li class="hover:text-sky-400 cursor-default text-sky-100/90">DL 51 - Tac Cau</li>
+<li class="hover:text-sky-400 cursor-default text-sky-100/90">DL 835 - Ganh Hao</li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center py-12 border-t border-sky-900/50">
+<p class="text-xs font-plus-jakarta-sans uppercase tracking-widest">© 2024 CASES. The Arctic Editorial. All Rights Reserved.</p>
+<div class="mt-6 md:mt-0 flex space-x-8 text-xs font-plus-jakarta-sans uppercase tracking-widest">
+<a class="hover:text-sky-600 hover:underline decoration-sky-500 underline-offset-4 transition-colors" href="#">Sustainability</a>
+<a class="hover:text-sky-600 hover:underline decoration-sky-500 underline-offset-4 transition-colors" href="#">Export Policy</a>
+<a class="hover:text-sky-600 hover:underline decoration-sky-500 underline-offset-4 transition-colors" href="#">Privacy</a>
+<a class="hover:text-sky-600 hover:underline decoration-sky-500 underline-offset-4 transition-colors" href="#">Terms</a>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

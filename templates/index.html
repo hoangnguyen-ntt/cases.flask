@@ -1,0 +1,304 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+#site-header {
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+/* Scrolled: liquid glass effect */
+#site-header.scrolled {
+  background: rgba(7, 21, 37, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  box-shadow: 0 2px 32px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  border-bottom: 1px solid rgba(56,189,248,0.08) !important;
+}
+#site-header.scrolled .header-inner {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+#site-header .header-inner {
+  transition: padding 0.4s ease;
+}
+</style><div class="flex flex-col items-center w-full py-2 px-3 sm:py-4 sm:px-8 max-w-[1920px] mx-auto">
+<div class="w-full flex items-center justify-between mb-2 sm:mb-4">
+<!-- Logo trái -->
+<div class="flex-1">
+<img alt="CASES Logo" class="h-9 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105" src="{{ url_for('static', filename='images/logo.svg') }}"/>
+</div>
+<!-- Tên công ty giữa -->
+<div class="flex-shrink-0 text-center">
+<h1 class="text-[1.4rem] sm:text-[2rem] md:text-[2.6rem] font-plus-jakarta-sans font-black tracking-tighter text-sky-800 dark:text-sky-200 uppercase leading-none">CASES</h1>
+<p class="hidden sm:block text-[0.72rem] font-plus-jakarta-sans font-semibold tracking-[0.22em] text-sky-500 dark:text-sky-400 uppercase mt-1">CA MAU SEAFOOD</p>
+</div>
+<!-- EN/VI + Contact phải -->
+<div class="flex-1 flex items-center justify-end space-x-6">
+<div class="flex items-center space-x-2 text-sm font-medium text-slate-600 dark:text-slate-400">
+<button class="text-sky-700 dark:text-sky-400 font-bold hover:opacity-80 transition-all" data-lang-en="" onclick="setLang('en')">EN</button>
+<span class="text-slate-300">|</span>
+<button class="hover:text-sky-600 transition-colors" data-lang-vi="" onclick="setLang('vi')">VI</button>
+</div>
+<a class="px-3 py-1.5 sm:px-6 sm:py-2.5 bg-sky-700 hover:bg-sky-800 text-white rounded-full text-xs sm:text-sm font-bold shadow-md transition-all" data-en="Contact" data-vi="Liên Hệ" href="#contact">Contact</a>
+</div>
+</div>
+<button class="md:hidden text-white text-2xl font-bold px-2" id="hamburger-icon" onclick="toggleMobileMenu()">☰</button>
+<nav class="hidden md:flex items-center space-x-10">
+<a class="text-sky-700 dark:text-sky-400 border-b-2 border-sky-600 pb-1 font-bold transition-all duration-300" data-en="Home" data-vi="Trang Chủ" href="index.html">Home</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-sky-600 transition-all duration-300" data-en="About Us" data-vi="Về Chúng Tôi" href="about.html">About Us</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-sky-600 transition-all duration-300" data-en="Products" data-vi="Sản Phẩm" href="products.html">Products</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-sky-600 transition-all duration-300" data-en="Infrastructure" data-vi="Cơ Sở Hạ Tầng" href="infrastructure.html">Infrastructure</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-sky-600 transition-all duration-300" data-en="Certifications" data-vi="Chứng Nhận" href="certifications.html">Certifications</a>
+</nav>
+</div><div class="hidden md:hidden bg-[#071525] border-t border-white/10 px-6 py-4 flex flex-col space-y-4" id="mobile-menu">
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Home" data-vi="Trang Chủ" href="index.html">Home</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="About Us" data-vi="Về Chúng Tôi" href="about.html">About Us</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Products" data-vi="Sản Phẩm" href="products.html">Products</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Infrastructure" data-vi="Cơ Sở Hạ Tầng" href="infrastructure.html">Infrastructure</a>
+<a class="text-white/80 font-medium hover:text-sky-400 transition-all" data-en="Certifications" data-vi="Chứng Nhận" href="certifications.html">Certifications</a>
+</div><main>
+<section class="relative min-h-[420px] sm:min-h-[550px] md:h-[700px] flex items-center justify-center hero-gradient text-white overflow-hidden">
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden"><img alt="Watermark Logo" class="w-[85vw] h-auto object-contain absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none max-w-none opacity-20" src="{{ url_for('static', filename='images/logo.svg') }}"/></div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<span class="inline-block py-1.5 px-4 rounded-full bg-sky-500/80 text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-md border border-white/20"><span data-en="Premium Seafood Export · Est. 1996" data-vi="Xuất Khẩu Thủy Sản Cao Cấp · Thành Lập 1996">Premium Seafood Export · Est. 1996</span></span>
+<h2 class="text-5xl md:text-7xl font-display font-bold leading-[1.1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
+<span data-en="Delivering the Oceans' Best to the World" data-vi="Mang Tinh Hoa Đại Dương Ra Thế Giới">Delivering the Oceans' Best<br/> to the World</span>
+</h2>
+<p class="text-xl md:text-2xl max-w-3xl mx-auto font-light mb-12 text-sky-50/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+<span data-en="Specializing in Premium Black Tiger &amp; Vannamei Shrimp — from Cà Mau, Vietnam to global markets." data-vi="Chuyên xuất khẩu Tôm Sú và Tôm Thẻ chân trắng cao cấp — từ Cà Mau, Việt Nam ra thị trường toàn cầu.">Specializing in Premium Black Tiger &amp; Vannamei Shrimp — from Cà Mau, Vietnam to global markets.</span>
+</p>
+<div class="flex flex-col sm:flex-row justify-center gap-6">
+<a class="px-10 py-4 bg-sky-600 hover:bg-sky-700 text-white rounded-full font-bold shadow-xl transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center group" data-en="Explore Products" data-vi="Xem Sản Phẩm" href="#products">
+                        Explore Products 
+                        <span class="material-symbols-outlined ml-2 text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="px-10 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/30 text-white rounded-full font-bold shadow-lg transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center" href="#certifications">
+                        Our Certifications
+                    </a>
+</div>
+</div>
+</section>
+<section class="py-12 border-b border-sky-100 bg-slate-50 dark:bg-slate-900 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-10">
+<h3 class="text-sm uppercase tracking-[0.25em] mb-3 font-black text-slate-500 dark:text-slate-400" data-en="Certified European Union Export Codes" data-vi="Mã Xuất Khẩu Liên Minh Châu Âu">Certified European Union Export Codes</h3>
+<div class="w-16 h-0.5 bg-sky-400/40 mx-auto rounded"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="backdrop-blur-md border rounded-xl px-4 py-5 flex items-center justify-center group transition-colors cursor-default shadow-lg shadow-black/20 bg-sky-900 hover:bg-sky-800 border-sky-700/50">
+<span class="material-symbols-outlined text-white mr-2 text-xl group-hover:scale-110 transition-transform">verified</span>
+<span class="text-xl font-bold text-white tracking-wide">DL 113</span>
+</div>
+<div class="backdrop-blur-md border rounded-xl px-4 py-5 flex items-center justify-center group transition-colors cursor-default shadow-lg shadow-black/20 bg-sky-900 hover:bg-sky-800 border-sky-700/50">
+<span class="material-symbols-outlined text-white mr-2 text-xl group-hover:scale-110 transition-transform">verified</span>
+<span class="text-xl font-bold text-white tracking-wide">DL 809</span>
+</div>
+<div class="backdrop-blur-md border rounded-xl px-4 py-5 flex items-center justify-center group transition-colors cursor-default shadow-lg shadow-black/20 bg-sky-900 hover:bg-sky-800 border-sky-700/50">
+<span class="material-symbols-outlined text-white mr-2 text-xl group-hover:scale-110 transition-transform">verified</span>
+<span class="text-xl font-bold text-white tracking-wide">DL 51</span>
+</div>
+<div class="backdrop-blur-md border rounded-xl px-4 py-5 flex items-center justify-center group transition-colors cursor-default shadow-lg shadow-black/20 bg-sky-900 hover:bg-sky-800 border-sky-700/50">
+<span class="material-symbols-outlined text-white mr-2 text-xl group-hover:scale-110 transition-transform">verified</span>
+<span class="text-xl font-bold text-white tracking-wide">DL 295</span>
+</div>
+<div class="backdrop-blur-md border rounded-xl px-4 py-5 flex items-center justify-center group transition-colors cursor-default shadow-lg shadow-black/20 bg-sky-900 hover:bg-sky-800 border-sky-700/50">
+<span class="material-symbols-outlined text-white mr-2 text-xl group-hover:scale-110 transition-transform">verified</span>
+<span class="text-xl font-bold text-white tracking-wide">DL 835</span>
+</div>
+<div class="backdrop-blur-md border rounded-xl px-4 py-5 flex items-center justify-center group transition-colors cursor-default shadow-lg shadow-black/20 bg-sky-900 hover:bg-sky-800 border-sky-700/50">
+<span class="material-symbols-outlined text-white mr-2 text-xl group-hover:scale-110 transition-transform">verified</span>
+<span class="text-xl font-bold text-white tracking-wide">DL 684</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-14 md:py-24 bg-white dark:bg-slate-950 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-14">
+<span class="text-sky-600 font-bold uppercase tracking-[0.3em] text-sm mb-3 block" data-en="Our Core Categories" data-vi="Danh Mục Cốt Lõi">Our Core Categories</span>
+<h2 class="text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-white mb-4" data-en="Premium Seafood Selection" data-vi="Lựa Chọn Hải Sản Cao Cấp">Premium Seafood Selection</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-sky-700 mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+{% for category in categories %}
+<div class="group rounded-3xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/20 transition-all duration-500 overflow-hidden flex flex-col">
+<div class="relative h-64 overflow-hidden bg-slate-200 dark:bg-slate-800">
+<img src="{{ url_for('static', filename='images/' ~ category.image) }}" alt="{{ category.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+<h3 class="absolute bottom-6 left-6 text-2xl font-bold text-white tracking-wide">{{ category.title }}</h3>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6">{{ category.description }}</p>
+<a href="{{ url_for('products') }}#{{ category.id }}" class="inline-flex items-center text-sky-600 dark:text-sky-400 font-bold hover:text-sky-800 dark:hover:text-sky-300 transition-colors text-sm uppercase tracking-wider group/link">
+Explore <span class="material-symbols-outlined ml-2 group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+</section>
+
+<!-- ===== GLOBAL REACH + FIGURES (MERGED) ===== -->
+<section class="py-14 md:py-24 relative overflow-hidden" id="about" style="background: linear-gradient(180deg, #071525 0%, #0d2137 50%, #071525 100%);">
+<div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, #38bdf8 1px, transparent 0); background-size: 48px 48px;"></div>
+<div class="absolute top-1/2 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-[80px] -translate-y-1/2 pointer-events-none"></div>
+<div class="absolute top-1/2 right-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-[80px] -translate-y-1/2 pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<!-- Heading -->
+<div class="text-center mb-12">
+<span class="text-sky-400 font-bold uppercase tracking-[0.3em] text-sm mb-4 block" data-en="Performance &amp; Export Reach" data-vi="Năng Lực &amp; Thị Trường Xuất Khẩu">Performance &amp; Export Reach</span>
+<h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-4" data-en="Our Global Reach" data-vi="Tầm Vươn Toàn Cầu">Our Global Reach</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-sky-400 to-sky-600 mx-auto mb-6 rounded-full"></div>
+</div>
+<!-- Top 3 key figures -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center hover:bg-white/8 transition-all">
+<div class="text-5xl font-black text-sky-300 mb-2">29,024</div>
+<div class="text-white/50 text-xs uppercase tracking-widest mb-1">Tons Exported</div>
+<div class="text-white font-semibold">2024 Total Volume</div>
+</div>
+<div class="bg-white/5 border border-sky-400/30 rounded-2xl p-7 text-center hover:bg-white/8 transition-all" style="box-shadow: 0 0 40px rgba(56,189,248,0.08);">
+<div class="text-5xl font-black text-sky-300 mb-2">$184M</div>
+<div class="text-white/50 text-xs uppercase tracking-widest mb-1">Export Turnover</div>
+<div class="text-white font-semibold">2024 Revenue</div>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-7 text-center hover:bg-white/8 transition-all" id="certifications">
+<div class="text-5xl font-black text-white mb-2">6+</div>
+<div class="text-white/50 text-xs uppercase tracking-widest mb-1">Certifications</div>
+<div class="text-white font-semibold">HACCP · ISO · BRC · BAP · ASC · HALAL</div>
+</div>
+</div>
+<!-- Market grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-10">
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇪🇺</div>
+<div class="text-white font-bold text-sm mb-1">EU</div>
+<div class="text-sky-300 text-lg font-black">$56.6M</div>
+<div class="text-white/40 text-xs" data-en="7,638 tons" data-vi="7,638 tấn">7,638 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:100%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇦🇺</div>
+<div class="text-white font-bold text-sm mb-1">Australia</div>
+<div class="text-sky-300 text-lg font-black">$34.5M</div>
+<div class="text-white/40 text-xs" data-en="3,536 tons" data-vi="3,536 tấn">3,536 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:61%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇰🇷</div>
+<div class="text-white font-bold text-sm mb-1">Korea</div>
+<div class="text-sky-300 text-lg font-black">$29.9M</div>
+<div class="text-white/40 text-xs" data-en="3,913 tons" data-vi="3,913 tấn">3,913 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:53%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇺🇸</div>
+<div class="text-white font-bold text-sm mb-1">USA</div>
+<div class="text-sky-300 text-lg font-black">$15.1M</div>
+<div class="text-white/40 text-xs" data-en="695 tons" data-vi="695 tấn">695 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:27%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇯🇵</div>
+<div class="text-white font-bold text-sm mb-1">Japan</div>
+<div class="text-sky-300 text-lg font-black">$2.2M</div>
+<div class="text-white/40 text-xs" data-en="135 tons" data-vi="135 tấn">135 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:4%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇦🇪</div>
+<div class="text-white font-bold text-sm mb-1">UAE</div>
+<div class="text-sky-300 text-lg font-black">$5.6M</div>
+<div class="text-white/40 text-xs" data-en="675 tons" data-vi="675 tấn">675 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:10%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇨🇦</div>
+<div class="text-white font-bold text-sm mb-1">Canada</div>
+<div class="text-sky-300 text-lg font-black">$3.5M</div>
+<div class="text-white/40 text-xs" data-en="140 tons" data-vi="140 tấn">140 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:6%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🇹🇼</div>
+<div class="text-white font-bold text-sm mb-1">Taiwan</div>
+<div class="text-sky-300 text-lg font-black">$2.3M</div>
+<div class="text-white/40 text-xs" data-en="210 tons" data-vi="210 tấn">210 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-sky-400 rounded-full" style="width:4%"></div></div>
+</div>
+<div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-4 transition-all cursor-default">
+<div class="text-2xl mb-2">🌏</div>
+<div class="text-white font-bold text-sm mb-1">Others</div>
+<div class="text-slate-300 text-lg font-black">$13.2M</div>
+<div class="text-white/40 text-xs" data-en="1,827 tons" data-vi="1,827 tấn">1,827 tons</div>
+<div class="mt-2 h-0.5 rounded-full bg-white/10"><div class="h-full bg-slate-400 rounded-full" style="width:23%"></div></div>
+</div>
+<div class="rounded-xl p-4 flex flex-col justify-center" style="background: linear-gradient(135deg,#0369a1,#065f46);">
+<div class="text-white/60 text-xs uppercase tracking-widest mb-1">Total 2024</div>
+<div class="text-white text-2xl font-black">$184M</div>
+<div class="text-sky-200 text-xs"><span data-en="29,024 tons · 9 markets" data-vi="29.024 tấn · 9 thị trường">29,024 tons · 9 markets</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== END GLOBAL REACH ===== -->
+<section class="py-14 md:py-24 bg-white dark:bg-slate-950 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-14">
+<span class="text-sky-600 font-bold uppercase tracking-[0.3em] text-sm mb-3 block" data-en="Our Advantages" data-vi="Lợi Thế Của Chúng Tôi">Our Advantages</span>
+<h2 class="text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-white mb-4" data-en="Why Choose CASES?" data-vi="Tại Sao Chọn CASES?">Why Choose CASES?</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-sky-700 mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="group p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-sky-600 text-2xl">factory</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-en="6 Processing Plants" data-vi="6 Nhà Máy Chế Biến">6 Processing Plants</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-en="Strategically located across Ca Mau, An Giang &amp; Song Doc — with IQF machines, blast freezers &amp; metal detectors ensuring premium output." data-vi="Tọa lạc chiến lược tại Cà Mau, An Giang &amp; Sông Đốc — trang bị máy IQF, tủ đông gió và máy dò kim loại đảm bảo chất lượng đầu ra cao cấp."><span data-en="Strategically located across Ca Mau, An Giang &amp; Song Doc — with IQF machines, blast freezers &amp; metal detectors ensuring premium output." data-vi="Tọa lạc chiến lược tại Cà Mau, An Giang &amp; Sông Đốc — trang bị máy IQF, tủ đông gió và máy dò kim loại đảm bảo chất lượng đầu ra cao cấp.">Strategically located across Ca Mau, An Giang &amp; Song Doc — with IQF machines, blast freezers &amp; metal detectors ensuring premium output.</span></p>
+</div>
+<div class="group p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-sky-600 text-2xl">workspace_premium</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-en="Top-Tier Certifications" data-vi="Chứng Nhận Hàng Đầu">Top-Tier Certifications</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-en="HACCP · ISO 22000 · BRC · HALAL · BAP · ASC — meeting the strictest food safety standards for EU, Japan, USA &amp; global buyers." data-vi="HACCP · ISO 22000 · BRC · HALAL · BAP · ASC — đáp ứng tiêu chuẩn ATTP nghiêm ngặt nhất cho EU, Nhật Bản, Mỹ &amp; người mua toàn cầu."><span data-en="HACCP · ISO 22000 · BRC · HALAL · BAP · ASC — meeting the strictest food safety standards for EU, Japan, USA &amp; global buyers." data-vi="HACCP · ISO 22000 · BRC · HALAL · BAP · ASC — đáp ứng tiêu chuẩn ATTP nghiêm ngặt nhất cho EU, Nhật Bản, Mỹ &amp; người mua toàn cầu.">HACCP · ISO 22000 · BRC · HALAL · BAP · ASC — meeting the strictest food safety standards for EU, Japan, USA &amp; global buyers.</span></p>
+</div>
+<div class="group p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-sky-600 text-2xl">diversity_3</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-en="Full Product Range" data-vi="Đa Dạng Sản Phẩm">Full Product Range</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-en="Black Tiger Prawn, Vannamei Shrimp, Surimi, Cephalopods &amp; Fish Meal — raw, cooked, value-added, and custom spec available." data-vi="Tôm Sú, Tôm Thẻ, Surimi, Nhuyễn thể &amp; Bột cá — dạng sống, chín, chế biến sâu và theo yêu cầu riêng."><span data-en="Black Tiger Prawn, Vannamei Shrimp, Surimi, Cephalopods &amp; Fish Meal — raw, cooked, value-added, and custom spec available." data-vi="Tôm Sú, Tôm Thẻ, Surimi, Nhuyễn thể &amp; Bột cá — dạng sống, chín, chế biến sâu và theo yêu cầu riêng.">Black Tiger Prawn, Vannamei Shrimp, Surimi, Cephalopods &amp; Fish Meal — raw, cooked, value-added, and custom spec available.</span></p>
+</div>
+<div class="group p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-sky-600 text-2xl">verified_user</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-en="29+ Years Experience" data-vi="29+ Năm Kinh Nghiệm">29+ Years Experience</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-en="Founded 1996. Nearly three decades of expertise in frozen seafood processing, export compliance and international logistics." data-vi="Thành lập 1996. Gần ba thập kỷ kinh nghiệm chế biến thủy sản đông lạnh, tuân thủ xuất khẩu và logistics quốc tế."><span data-en="Founded 1996. Nearly three decades of expertise in frozen seafood processing, export compliance and international logistics." data-vi="Thành lập 1996. Gần ba thập kỷ kinh nghiệm chế biến thủy sản đông lạnh, tuân thủ xuất khẩu và logistics quốc tế.">Founded 1996. Nearly three decades of expertise in frozen seafood processing, export compliance and international logistics.</span></p>
+</div>
+<div class="group p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-sky-600 text-2xl">public</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-en="9 Export Markets" data-vi="9 Thị Trường Xuất Khẩu">9 Export Markets</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-en="Trusted by buyers across EU, Japan, Korea, Australia, USA, UAE and more — with $184M turnover and 29,024 tons shipped in 2024." data-vi="Được tin dùng bởi nhà mua hàng tại EU, Nhật, Hàn, Úc, Mỹ, UAE và nhiều hơn — doanh thu 184 triệu USD và 29.024 tấn xuất khẩu năm 2024."><span data-en="Trusted by buyers across EU, Japan, Korea, Australia, USA, UAE and more — with $184M turnover and 29,024 tons shipped in 2024." data-vi="Được tin dùng bởi nhà mua hàng tại EU, Nhật, Hàn, Úc, Mỹ, UAE và nhiều hơn — doanh thu 184 triệu USD và 29.024 tấn xuất khẩu năm 2024.">Trusted by buyers across EU, Japan, Korea, Australia, USA, UAE and more — with $184M turnover and 29,024 tons shipped in 2024.</span></p>
+</div>
+<div class="group p-7 rounded-2xl border border-sky-200 dark:border-sky-800 bg-gradient-to-br from-sky-50 to-sky-100 dark:from-sky-950 dark:to-sky-900 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-sky-600 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-white text-2xl">handshake</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-en="Ready to Partner?" data-vi="Sẵn Sàng Hợp Tác?">Ready to Partner?</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-6"><span data-en="Contact our sales team for product specs, pricing and custom orders." data-vi="Liên hệ đội ngũ kinh doanh để biết thông số sản phẩm, báo giá và đơn hàng theo yêu cầu.">Contact our sales team for product specs, pricing and custom orders.</span></p>
+</div>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 bg-sky-700 hover:bg-sky-800 text-white rounded-full text-sm font-bold transition-all w-fit" href="#contact">
+      Contact Us <span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+{% endblock %}

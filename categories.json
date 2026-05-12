@@ -1,0 +1,20 @@
+[
+    {
+        "id": "black_tiger",
+        "title": "Black Tiger Prawn",
+        "image": "black_tiger.png",
+        "description": "The \"King of Shrimp\" known for its firm texture and rich, sweet flavor. Available in various forms from HSO to Nobashi."
+    },
+    {
+        "id": "vannamei",
+        "title": "Vannamei Shrimp",
+        "image": "vannamei.png",
+        "description": "Versatile and high-quality white shrimp processed using advanced IQF technology for maximum freshness."
+    },
+    {
+        "id": "value_added",
+        "title": "Value Added",
+        "image": "hero.png",
+        "description": "Ready-to-cook and specialty seafood preparations tailored for retail and food service international markets."
+    }
+]

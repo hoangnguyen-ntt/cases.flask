@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+#site-header {
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+/* Scrolled: liquid glass effect */
+#site-header.scrolled {
+  background: rgba(7, 21, 37, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  box-shadow: 0 2px 32px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  border-bottom: 1px solid rgba(56,189,248,0.08) !important;
+}
+#site-header.scrolled .header-inner {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+#site-header .header-inner {
+  transition: padding 0.4s ease;
+}
+</style><main class="max-w-screen-2xl mx-auto px-4 sm:px-8 py-12 pt-[88px] sm:pt-[110px] md:pt-[132px] bg-slate-50 min-h-screen">
+<section class="relative mb-10 overflow-hidden rounded-2xl h-[260px] sm:h-[320px] flex items-center" style="background:linear-gradient(120deg,#071525 60%,#0369a1 100%)">
+<div class="absolute inset-0 opacity-20" style="background:radial-gradient(ellipse at 75% 50%,#38bdf8 0%,transparent 65%)"></div>
+<div class="relative z-10 px-8 sm:px-16 max-w-3xl">
+<span class="inline-block px-3 py-1 bg-sky-600/70 text-white text-[10px] font-bold uppercase tracking-[.25em] mb-5 rounded-full border border-sky-400/30">Full Product Catalog</span>
+<h2 class="text-4xl sm:text-5xl font-black text-white font-headline leading-tight tracking-tight mb-4"><span data-en="Ocean Premium," data-vi="Tinh Hoa Đại Dương,">Ocean Premium,</span><br/><span class="text-sky-400"><span data-en="Delivered Globally" data-vi="Xuất Khẩu Toàn Cầu">Delivered Globally</span></span></h2>
+<p class="text-slate-300 text-sm font-light">Bấm vào từng danh mục để xem chi tiết sản phẩm</p>
+</div>
+</section>
+<!-- ROW 1 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+<div class="product-category-card cursor-pointer group" id="card-btp" onclick="toggleCard('btp',1)">
+<div class="bg-gradient-to-br from-sky-900 to-sky-700 rounded-2xl overflow-hidden editorial-shadow hover-lift h-full flex flex-col">
+<div class="flex-1 flex items-center justify-center relative overflow-hidden min-h-[11rem]">
+<div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 60% 40%,white 0%,transparent 70%)"></div>
+<div class="flex flex-col items-center justify-center select-none"><span class="font-headline font-black text-white/25 text-7xl sm:text-8xl leading-none tracking-tighter group-hover:text-white/40 transition-all duration-500">BTP</span><span class="font-headline font-bold text-white/15 text-xs uppercase tracking-[0.3em] mt-1 group-hover:text-white/30 transition-all duration-500">Black Tiger</span></div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-black/20">
+<div><h3 class="font-headline font-black text-white text-sm sm:text-base uppercase tracking-tight leading-tight">Black Tiger Prawn</h3>
+<p class="text-white/60 text-[11px] mt-0.5" data-en="Black Tiger Prawn" data-vi="Tôm Sú">Black Tiger Prawn</p></div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-white font-black font-headline text-2xl leading-none">10</span>
+<span class="text-white/60 text-[9px] uppercase tracking-widest">SKUs</span>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between bg-black/30">
+<span class="text-white/50 text-[10px] uppercase tracking-widest expand-hint">View products</span>
+<span class="material-symbols-outlined text-white/50 text-base expand-icon transition-transform duration-300">expand_more</span>
+</div>
+</div>
+</div><div class="product-category-card cursor-pointer group" id="card-van" onclick="toggleCard('van',1)">
+<div class="bg-gradient-to-br from-sky-800 to-cyan-600 rounded-2xl overflow-hidden editorial-shadow hover-lift h-full flex flex-col">
+<div class="flex-1 flex items-center justify-center relative overflow-hidden min-h-[11rem]">
+<div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 60% 40%,white 0%,transparent 70%)"></div>
+<div class="flex flex-col items-center justify-center select-none"><span class="font-headline font-black text-white/25 text-7xl sm:text-8xl leading-none tracking-tighter group-hover:text-white/40 transition-all duration-500">VAN</span><span class="font-headline font-bold text-white/15 text-xs uppercase tracking-[0.3em] mt-1 group-hover:text-white/30 transition-all duration-500">Vannamei</span></div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-black/20">
+<div><h3 class="font-headline font-black text-white text-sm sm:text-base uppercase tracking-tight leading-tight">Vannamei Shrimp</h3>
+<p class="text-white/60 text-[11px] mt-0.5" data-en="Vannamei Shrimp" data-vi="Tôm Thẻ">Vannamei Shrimp</p></div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-white font-black font-headline text-2xl leading-none">9</span>
+<span class="text-white/60 text-[9px] uppercase tracking-widest">SKUs</span>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between bg-black/30">
+<span class="text-white/50 text-[10px] uppercase tracking-widest expand-hint">View products</span>
+<span class="material-symbols-outlined text-white/50 text-base expand-icon transition-transform duration-300">expand_more</span>
+</div>
+</div>
+</div><div class="product-category-card cursor-pointer group" id="card-vap-btp" onclick="toggleCard('vap-btp',1)">
+<div class="bg-gradient-to-br from-red-950 to-red-800 rounded-2xl overflow-hidden editorial-shadow hover-lift h-full flex flex-col">
+<div class="flex-1 flex items-center justify-center relative overflow-hidden min-h-[11rem]">
+<div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 60% 40%,white 0%,transparent 70%)"></div>
+<div class="flex flex-col items-center justify-center select-none"><span class="font-headline font-black text-white/25 text-7xl sm:text-8xl leading-none tracking-tighter group-hover:text-white/40 transition-all duration-500">VAP</span><span class="font-headline font-bold text-white/15 text-xs uppercase tracking-[0.3em] mt-1 group-hover:text-white/30 transition-all duration-500">BTP</span></div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-black/20">
+<div><h3 class="font-headline font-black text-white text-sm sm:text-base uppercase tracking-tight leading-tight">Value-Added · BTP</h3>
+<p class="text-white/60 text-[11px] mt-0.5" data-en="Value-Added · BTP" data-vi="Sản phẩm GTGT · Tôm Sú">Value-Added · BTP</p></div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-white font-black font-headline text-2xl leading-none">5</span>
+<span class="text-white/60 text-[9px] uppercase tracking-widest">SKUs</span>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between bg-black/30">
+<span class="text-white/50 text-[10px] uppercase tracking-widest expand-hint">View products</span>
+<span class="material-symbols-outlined text-white/50 text-base expand-icon transition-transform duration-300">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel row 1 -->
+<div class="expand-panel mb-5" id="panel-row-1"></div>
+<!-- ROW 2 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+<div class="product-category-card cursor-pointer group" id="card-vap-van" onclick="toggleCard('vap-van',2)">
+<div class="bg-gradient-to-br from-orange-950 to-orange-700 rounded-2xl overflow-hidden editorial-shadow hover-lift h-full flex flex-col">
+<div class="flex-1 flex items-center justify-center relative overflow-hidden min-h-[11rem]">
+<div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 60% 40%,white 0%,transparent 70%)"></div>
+<div class="flex flex-col items-center justify-center select-none"><span class="font-headline font-black text-white/25 text-7xl sm:text-8xl leading-none tracking-tighter group-hover:text-white/40 transition-all duration-500">VAP</span><span class="font-headline font-bold text-white/15 text-xs uppercase tracking-[0.3em] mt-1 group-hover:text-white/30 transition-all duration-500">Vannamei</span></div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-black/20">
+<div><h3 class="font-headline font-black text-white text-sm sm:text-base uppercase tracking-tight leading-tight">Value-Added · Vannamei</h3>
+<p class="text-white/60 text-[11px] mt-0.5" data-en="Value-Added · Vannamei" data-vi="Sản phẩm GTGT · Tôm Thẻ">Value-Added · Vannamei</p></div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-white font-black font-headline text-2xl leading-none">6</span>
+<span class="text-white/60 text-[9px] uppercase tracking-widest">SKUs</span>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between bg-black/30">
+<span class="text-white/50 text-[10px] uppercase tracking-widest expand-hint">View products</span>
+<span class="material-symbols-outlined text-white/50 text-base expand-icon transition-transform duration-300">expand_more</span>
+</div>
+</div>
+</div><div class="product-category-card cursor-pointer group" id="card-surimi" onclick="toggleCard('surimi',2)">
+<div class="bg-gradient-to-br from-teal-900 to-teal-600 rounded-2xl overflow-hidden editorial-shadow hover-lift h-full flex flex-col">
+<div class="flex-1 flex items-center justify-center relative overflow-hidden min-h-[11rem]">
+<div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 60% 40%,white 0%,transparent 70%)"></div>
+<div class="flex flex-col items-center justify-center select-none"><span class="font-headline font-black text-white/25 text-7xl sm:text-8xl leading-none tracking-tighter group-hover:text-white/40 transition-all duration-500">SRM</span><span class="font-headline font-bold text-white/15 text-xs uppercase tracking-[0.3em] mt-1 group-hover:text-white/30 transition-all duration-500">Surimi</span></div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-black/20">
+<div><h3 class="font-headline font-black text-white text-sm sm:text-base uppercase tracking-tight leading-tight">Frozen Surimi &amp; Fish Meal</h3>
+<p class="text-white/60 text-[11px] mt-0.5" data-en="Surimi &amp; Fish Meal" data-vi="Surimi &amp; Bột Cá">Surimi &amp; Fish Meal</p></div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-white font-black font-headline text-2xl leading-none">2</span>
+<span class="text-white/60 text-[9px] uppercase tracking-widest">SKUs</span>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between bg-black/30">
+<span class="text-white/50 text-[10px] uppercase tracking-widest expand-hint">View products</span>
+<span class="material-symbols-outlined text-white/50 text-base expand-icon transition-transform duration-300">expand_more</span>
+</div>
+</div>
+</div><div class="product-category-card cursor-pointer group" id="card-cephalopod" onclick="toggleCard('cephalopod',2)">
+<div class="bg-gradient-to-br from-slate-800 to-slate-600 rounded-2xl overflow-hidden editorial-shadow hover-lift h-full flex flex-col">
+<div class="flex-1 flex items-center justify-center relative overflow-hidden min-h-[11rem]">
+<div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 60% 40%,white 0%,transparent 70%)"></div>
+<div class="flex flex-col items-center justify-center select-none"><span class="font-headline font-black text-white/25 text-7xl sm:text-8xl leading-none tracking-tighter group-hover:text-white/40 transition-all duration-500">CPD</span><span class="font-headline font-bold text-white/15 text-xs uppercase tracking-[0.3em] mt-1 group-hover:text-white/30 transition-all duration-500">Cephalopod</span></div>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-black/20">
+<div><h3 class="font-headline font-black text-white text-sm sm:text-base uppercase tracking-tight leading-tight">Cephalopod</h3>
+<p class="text-white/60 text-[11px] mt-0.5" data-en="Cephalopod" data-vi="Đầu Túc Động Vật">Cephalopod</p></div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-white font-black font-headline text-2xl leading-none">2</span>
+<span class="text-white/60 text-[9px] uppercase tracking-widest">SKUs</span>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between bg-black/30">
+<span class="text-white/50 text-[10px] uppercase tracking-widest expand-hint">View products</span>
+<span class="material-symbols-outlined text-white/50 text-base expand-icon transition-transform duration-300">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel row 2 -->
+<div class="expand-panel mb-10" id="panel-row-2"></div>
+<!-- CTA -->
+<section class="rounded-2xl p-10 sm:p-14 text-center text-white" style="background:linear-gradient(135deg,#071525 0%,#0369a1 100%)">
+<h3 class="text-2xl sm:text-3xl font-black font-headline mb-3" data-en="Interested in Our Products?" data-vi="Quan Tâm Đến Sản Phẩm?">Interested in Our Products?</h3>
+<p class="text-sky-200 mb-7 max-w-xl mx-auto text-sm"><span data-en="Contact our sales team for product specifications, pricing, and export inquiries." data-vi="Liên hệ đội ngũ kinh doanh để biết thông số sản phẩm, báo giá và yêu cầu xuất khẩu.">Contact our sales team for product specifications, pricing, and export inquiries.</span></p>
+<a class="inline-flex items-center gap-2 px-8 py-4 bg-white text-sky-800 rounded-full font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 text-sm" href="mailto:salesmanager@cases.com.vn">
+<span class="material-symbols-outlined text-lg">mail</span>salesmanager@cases.com.vn
+    </a>
+</section>
+</main> Lightbox NEW <div id="lightbox" onclick="if(event.target===this)closeLb()">
+<div id="lb-card">
+<div class="lb-top">
+<!-- Image side -->
+<div class="lb-img-side">
+<button class="lb-nav-btn lb-btn-prev" onclick="navLb(-1)">←</button>
+<span id="lb-emoji" style="transition:all 0.2s;">🦐</span>
+<button class="lb-nav-btn lb-btn-next" onclick="navLb(1)">→</button>
+</div>
+<!-- Info side -->
+<div class="lb-info-side">
+<div class="lb-tag" id="lb-tag">🦐 Vannamei Shrimp</div>
+<div class="lb-sku-name" id="lb-sku-name">HLSO</div>
+<div class="lb-specs-grid">
+<div class="lb-spec-box">
+<div class="lb-spec-key">Size Range</div>
+<div class="lb-spec-val" id="lb-spec-size">8/12 – 41/50</div>
+</div>
+<div class="lb-spec-box">
+<div class="lb-spec-key">Pack Form</div>
+<div class="lb-spec-val" id="lb-spec-pack">IQF / Block</div>
+</div>
+<div class="lb-spec-box">
+<div class="lb-spec-key">Origin</div>
+<div class="lb-spec-val" id="lb-spec-origin">Cà Mau, VN</div>
+</div>
+<div class="lb-spec-box">
+<div class="lb-spec-key">Glaze</div>
+<div class="lb-spec-val" id="lb-spec-glaze">10 – 15%</div>
+</div>
+</div>
+<div class="lb-desc-text" id="lb-desc"></div>
+</div>
+</div>
+<!-- Bottom bar -->
+<div class="lb-bottom">
+<div class="lb-counter-txt" id="lb-counter">1 / 9</div>
+<div class="lb-dots-row" id="lb-dots"></div>
+<button class="lb-close-btn" onclick="closeLb()">✕</button>
+</div>
+</div>
+</div>
+{% endblock %}
